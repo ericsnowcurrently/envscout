@@ -78,6 +78,9 @@ func Find(ctx context.Context, roots []string, readHistory bool) (Report, error)
 		}
 	}
 	sortReport(&report)
+	envs, extraIssues := normalizeEnvs(report.Environments)
+	report.Environments = envs
+	report.Issues = append(report.Issues, extraIssues...)
 	return report, ctx.Err()
 }
 

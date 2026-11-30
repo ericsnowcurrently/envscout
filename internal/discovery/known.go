@@ -434,6 +434,9 @@ func findKnown(ctx context.Context, inputs knownInputs) (Report, error) {
 	candidates := knownCandidates(inputs, col)
 	report.Hints = probeKnown(ctx, inputs.cwd, candidates, col)
 	sortReport(&report)
+	envs, extraIssues := normalizeEnvs(report.Environments)
+	report.Environments = envs
+	report.Issues = append(report.Issues, extraIssues...)
 	return report, ctx.Err()
 }
 

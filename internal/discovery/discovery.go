@@ -10,8 +10,10 @@ import (
 
 // Environment kinds. Kind is set on every discovered environment.
 const (
-	KindConda = "conda"
-	KindVenv  = "venv"
+	KindConda  = "conda"
+	KindVenv   = "venv"
+	KindSystem = "system"
+	KindUser   = "user"
 )
 
 // Environment is an installed prefix; Name is its directory name, not a registry alias.
@@ -19,13 +21,28 @@ const (
 // Created indicates approximately when the environment was created.  Modified is when
 // the environment was last changed, including when installed dist packages were changed.
 // Both are zero, and omitted from JSON, when unknown (for example, image environments).
+// XXX Rename Revision to CondaRevision?
 type Environment struct {
-	Name     string    `json:"name"`
-	Path     string    `json:"path"`
-	Kind     string    `json:"kind"`
-	Revision *int      `json:"revision"`
-	Created  time.Time `json:"created,omitzero"`
-	Modified time.Time `json:"modified,omitzero"`
+	Name       string    `json:"name"`
+	Path       string    `json:"path"`
+	Kind       string    `json:"kind"`
+	Revision   *int      `json:"revision"`
+	Version    string    `json:"version,omitempty"`
+	Prefix     string    `json:"prefix,omitempty"`
+	Executable string    `json:"executable,omitempty"`
+	Base       string    `json:"base,omitempty"`
+	Created    time.Time `json:"created,omitzero"`
+	Modified   time.Time `json:"modified,omitzero"`
+	//Implementation string `json:"implementation,omitempty"`
+}
+
+func (e Environment) IsGlobal() bool {
+	if e.Kind == KindUser {
+		return true
+	} else if e.Kind == KindSystem {
+		return true
+	}
+	return false
 }
 
 // Issue describes evidence we could not inspect; results may therefore be incomplete.
