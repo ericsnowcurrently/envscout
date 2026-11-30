@@ -87,6 +87,12 @@ type Report struct {
 	SchemaVersion         int `json:"schema_version,omitempty"`
 }
 
+func (r *Report) NormalizeEnvs() {
+	envs, extraIssues := normalizeEnvs(r.Environments)
+	r.Environments = envs
+	r.Issues = append(r.Issues, extraIssues...)
+}
+
 func newReport(mode string) Report {
 	return Report{Mode: mode, Roots: []string{}, Hints: []HintSummary{}, Environments: []Environment{}, Issues: []Issue{}}
 }
