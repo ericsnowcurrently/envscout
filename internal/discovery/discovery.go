@@ -26,7 +26,7 @@ type Environment struct {
 	Name       string    `json:"name"`
 	Path       string    `json:"path"`
 	Kind       string    `json:"kind"`
-	Revision   *int      `json:"revision"`
+	Revision   *int      `json:"revision,omitempty"`
 	Version    string    `json:"version,omitempty"`
 	Prefix     string    `json:"prefix,omitempty"`
 	Executable string    `json:"executable,omitempty"`
