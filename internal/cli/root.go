@@ -96,9 +96,9 @@ func validateImageArgs(source, platform string, inputs []string) error {
 // findCommand lists conda and virtualenv environments. Without roots it inspects known
 // locations (not a full filesystem scan); with an OCI archive it reads the image.
 func findCommand(opts *commandOptions) *cobra.Command {
-	resolve := false
+	resolve := true
 	sub := &cobra.Command{
-		Use:   "find [--resolve] [ROOT...]",
+		Use:   "find [ROOT...]",
 		Short: "Find conda environments and local virtualenvs, or conda prefixes in an OCI image archive",
 		RunE: func(cmd *cobra.Command, roots []string) error {
 			if err := validateImageArgs(opts.source, opts.platform, roots); err != nil {
@@ -124,7 +124,14 @@ func findCommand(opts *commandOptions) *cobra.Command {
 		},
 	}
 	flags := sub.PersistentFlags()
-	flags.BoolVar(&resolve, "resolve", false, "fill in missing environment details")
+	flags.BoolFunc("resolve", "fill in missing environment details", func(v string) error {
+		resolve = true
+		return nil
+	})
+	flags.BoolFunc("no-resolve", "do not fill in missing environment details", func(v string) error {
+		resolve = false
+		return nil
+	})
 	return sub
 }
 
